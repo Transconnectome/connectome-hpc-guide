@@ -62,10 +62,21 @@ ssh -D 1080 -N -C <user>@<node1_host>
 > 💡 node1 SSH 포트가 22가 아니면 `-p <port>` 추가. 키 인증이면 `-i <key>`.
 
 #### Step 2. 브라우저 프록시 설정 (Chrome)
-**옵션 (가) 확장 SwitchyOmega** (권장 — NIPA만 프록시, 나머지는 직접):
-1. Chrome 확장 SwitchyOmega 설치
-2. 새 프로필 → SOCKS5, `localhost:1080`
-3. Auto Switch 규칙: `*.aiinfrahub.kr`, `*.gpuhub.nhncloud.com` → SOCKS 프록시 / 나머지 → 직접
+**옵션 (가) 확장 SwitchyOmega / ZeroOmega — 도메인 자동전환** (🟢 권장):
+
+> 핵심: **주소창 도메인에 따라 브라우저가 자동으로 node1 프록시 ↔ 직접연결을 전환.** NIPA 도메인만 node1 경유, 구글·깃헙 등 나머지는 평소대로 직접 → 한 브라우저에서 NIPA와 일반 작업 동시 가능.
+
+1. Chrome 확장 **Proxy SwitchyOmega 3 (ZeroOmega)** 설치
+2. **FixedProfile** 생성 (이름 예: `node1`): Scheme `SOCKS5`, Server `127.0.0.1`, Port `1080`, Bypass `127.0.0.1 / [::1] / localhost`
+3. **Auto Switch** 프로필의 규칙(rule) 설정 — 아래 도메인은 위 프로필로, 나머지는 `direct`:
+
+   | 도메인 패턴 | 프로필 | 용도 |
+   |---|---|---|
+   | `*.aiinfrahub.kr` | node1 | NIPA 포털 (컨테이너 생성/관리) |
+   | `*.gpuhub.nhncloud.com` | node1 | 컨테이너 web (Jupyter/VSCode/웹터미널) |
+   | (그 외 전부) | direct | 일반 인터넷 (영향 없음) |
+
+4. Chrome 툴바 ZeroOmega 아이콘 → **Auto Switch** 선택 → 끝. 이후 NIPA 도메인 접속 시 자동 node1 경유.
 
 **옵션 (나) 별도 Chrome 인스턴스** (전체 프록시):
 ```bash
