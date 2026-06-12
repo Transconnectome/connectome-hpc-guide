@@ -1,6 +1,12 @@
 # NHN B200 — Claude Code 사용자별 격리 셋업 (공유 OS 계정)
 
-> **문제**: 여러 lab 멤버가 **같은 OS 계정**(`snu_wnql`)으로 공유 컨테이너 접속 시, Claude Code 기본 config `~/.claude` 가 공유되어 **한 명이 로그인하면 다른 사람 credential을 덮어씀**.   
+> 🟢 **2026-06-12 업데이트 — 대부분 불필요해짐**: NIPA에서 **사용자별 OS 계정 추가(가사용자)** 가 가능함이 확인됨.   
+> OS 계정이 분리되면 `~/.claude` 도 계정마다 분리 → **본 문서의 `CLAUDE_CONFIG_DIR` 격리·`claude-me` wrapper 없이 각자 그냥 `claude` auth 하면 됨.**   
+> 구성원 표준 안내는 [`MEMBER_ONBOARDING.md`](MEMBER_ONBOARDING.md) §6. **본 문서는 아래의 "단일 OS 계정을 여럿이 공유" 하는 예외 상황 fallback 으로만** 유지.
+
+---
+
+> **문제 (단일 OS 계정 공유 시에만 해당)**: 여러 lab 멤버가 **같은 OS 계정**(예: `snu_wnql`)으로 공유 컨테이너 접속 시, Claude Code 기본 config `~/.claude` 가 공유되어 **한 명이 로그인하면 다른 사람 credential을 덮어씀**.   
 > **해결**: `CLAUDE_CONFIG_DIR` 환경변수로 사용자별 config/credential 분리 + headless `setup-token` 로그인 + wrapper 강제.   
 > **근거**: Claude Code 공식 문서 (authentication / claude-directory / env-vars).   
 > **연계**: [`folder_structure_notice.md`](folder_structure_notice.md) (connectome/<username> 작업공간)
