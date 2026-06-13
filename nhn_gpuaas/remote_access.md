@@ -61,6 +61,31 @@ ssh -D 1080 -N -C <user>@<node1_host>
 
 > 💡 node1 SSH 포트가 22가 아니면 `-p <port>` 추가. 키 인증이면 `-i <key>`.
 
+##### 🟢 권장 — 토글 스크립트 + alias (매번 ssh 명령 외울 필요 없이)
+[`nipa_proxy.sh`](nipa_proxy.sh) 를 개인 PC에 받아두고 alias로 `on/off/status/ip` 토글:
+```bash
+# 1) 스크립트 배치 (예: ~/bin)
+mkdir -p ~/bin && cp nipa_proxy.sh ~/bin/ && chmod +x ~/bin/nipa_proxy.sh
+
+# 2) ~/.ssh/config 에 경유 서버 등록 (alias 기본값 node1-server)
+#    Host node1-server
+#        HostName <랩서버 공인 IP>   # 관리자 문의
+#        IdentityFile ~/.ssh/<key>
+#        User <id>
+
+# 3) alias 등록 (~/.zshrc 또는 ~/.bashrc)
+echo "alias nipaproxy='bash ~/bin/nipa_proxy.sh'" >> ~/.zshrc && source ~/.zshrc
+```
+이후 어디서든:
+```bash
+nipaproxy on       # SOCKS5 터널 ON (localhost:1080)
+nipaproxy ip       # 출구 IP 확인 (랩서버 IP 나와야 정상)
+nipaproxy status   # 상태
+nipaproxy off      # 종료
+```
+- 경유 서버/포트 바꾸려면: `NIPA_PROXY_HOST=<host> NIPA_PROXY_PORT=<port> nipaproxy on`
+- keepalive·자동종료 옵션이 내장되어 끊김에 강함.
+
 #### Step 2. 브라우저 프록시 설정 (Chrome)
 **옵션 (가) 확장 SwitchyOmega / ZeroOmega — 도메인 자동전환** (🟢 권장):
 
